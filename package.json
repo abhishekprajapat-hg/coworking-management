@@ -1,0 +1,34 @@
+{
+  "name": "the-office-on-rent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-ready coworking space management system foundation.",
+  "packageManager": "pnpm@10.22.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @the-office-on-rent/api --filter @the-office-on-rent/web dev",
+    "dev:api": "pnpm --filter @the-office-on-rent/api dev",
+    "dev:web": "pnpm --filter @the-office-on-rent/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm --filter @the-office-on-rent/shared build && pnpm --filter @the-office-on-rent/ui build && pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "pnpm -r test",
+    "e2e": "playwright test",
+    "seed": "pnpm --filter @the-office-on-rent/api seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^22.20.1",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0"
+  }
+}
